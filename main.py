@@ -4,10 +4,11 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import telebot
 
 # ==== НАСТРОЙКА БОТА ====
-TOKEN = "8962911096:AAE_0TxBw0wbxi6uyYFB8XWkm83eZcbIRK8"
-CHANNEL_ID = "@Mega_Zvuk66" 
+TOKEN = os.getenv("TOKEN")
+CHANNEL_ID = "@Mega_Zvuk66"
 
 bot = telebot.TeleBot(TOKEN)
+
 
 @bot.message_handler(commands=['start', 'help'])
 def send_welcome(message):
